@@ -1,1 +1,61 @@
-﻿Console.WriteLine("Hello, World!");
+﻿
+using GymManagement;
+
+MemberManager manager = new MemberManager();
+
+int choice = 0;
+
+while (choice != 3)
+{
+    Console.WriteLine("\n===== GYM MANAGEMENT SYSTEM =====");
+    Console.WriteLine("1. Add Member");
+    Console.WriteLine("2. View Members");
+    Console.WriteLine("3. Exit");
+
+    Console.Write("\nEnter your choice: ");
+
+    if (int.TryParse(Console.ReadLine(), out choice))
+    {
+        if (choice == 1)
+        {
+            Member member = new Member();
+
+
+            Console.Write("Enter Name: ");
+            member.Name = Console.ReadLine() ?? "";
+
+            Console.Write("Enter Age: ");
+            if (!int.TryParse(Console.ReadLine(), out int age) || age <= 0)
+            {
+                Console.WriteLine("Invalid age!");
+                continue;
+            }
+            member.Age = age;
+
+            Console.Write("Enter Phone: ");
+            member.Phone = Console.ReadLine() ?? "";
+
+            Console.Write("Enter Email: ");
+            member.Email = Console.ReadLine() ?? "";
+
+            manager.AddMember(member);
+        }
+        else if (choice == 2)
+        {
+            manager.DisplayMembers();
+        }
+        else if (choice == 3)
+        {
+            Console.WriteLine("Thank you!");
+        }
+        else
+        {
+            Console.WriteLine("Invalid choice!");
+        }
+    }
+    else
+    {
+        Console.WriteLine("Please enter a number!");
+        choice = 0;
+    }
+}
