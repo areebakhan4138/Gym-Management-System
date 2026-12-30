@@ -4,15 +4,15 @@ MemberManager manager = new MemberManager();
 
 int choice = 0;
 
-while (choice != 6)
+while (choice != 7)
 {
-    Console.WriteLine("\n===== GYM MANAGEMENT SYSTEM =====");
     Console.WriteLine("1. Add Member");
     Console.WriteLine("2. View Members");
     Console.WriteLine("3. Search Member");
     Console.WriteLine("4. Update Member");
     Console.WriteLine("5. Delete Member");
-    Console.WriteLine("6. Exit");
+    Console.WriteLine("6. Trainers & Attendance");
+    Console.WriteLine("7. Exit");
 
     Console.Write("\nEnter your choice: ");
 
@@ -67,6 +67,10 @@ while (choice != 6)
             manager.DeleteMember(id);
         }
         else if (choice == 6)
+{
+    TrainerAttendanceMenu.Run();
+}
+        else if (choice == 7)
         {
             Console.WriteLine("Thank you!");
         }
