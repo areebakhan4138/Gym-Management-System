@@ -1,22 +1,23 @@
-
 namespace GymManagement
 {
     public class MemberManager
     {
         private Member[] members = new Member[100];
         private int count = 0;
+        private int nextID = 1;
 
         public void AddMember(Member newMember)
         {
             if (count < members.Length)
             {
-                newMember.MemberID = "M" + (count + 1).ToString("D3");
+                newMember.MemberID = "M" + nextID.ToString("D3");
+                nextID++;
 
                 members[count] = newMember;
                 count++;
 
                 Console.WriteLine("Member added successfully!");
-                Console.WriteLine("Your Member ID is: " + newMember.MemberID);
+                Console.WriteLine("Member ID: " + newMember.MemberID);
             }
             else
             {
@@ -41,6 +42,82 @@ namespace GymManagement
                     Console.WriteLine("Email: " + members[i].Email);
                 }
             }
+        }
+
+        public void SearchMember(string memberID)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (members[i].MemberID == memberID)
+                {
+                    Console.WriteLine("\nMember Found!");
+                    Console.WriteLine("Member ID: " + members[i].MemberID);
+                    Console.WriteLine("Name: " + members[i].Name);
+                    Console.WriteLine("Age: " + members[i].Age);
+                    Console.WriteLine("Phone: " + members[i].Phone);
+                    Console.WriteLine("Email: " + members[i].Email);
+                    return;
+                }
+            }
+
+            Console.WriteLine("Member not found.");
+        }
+
+        public void UpdateMember(string memberID)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (members[i].MemberID == memberID)
+                {
+                    Console.Write("Enter New Name: ");
+                    string name = Console.ReadLine() ?? "";
+
+                    Console.Write("Enter New Age: ");
+                    if (!int.TryParse(Console.ReadLine(), out int age) || age <= 0)
+                    {
+                        Console.WriteLine("Invalid age!");
+                        return;
+                    }
+
+                    Console.Write("Enter New Phone: ");
+                    string phone = Console.ReadLine() ?? "";
+
+                    Console.Write("Enter New Email: ");
+                    string email = Console.ReadLine() ?? "";
+
+                    members[i].Name = name;
+                    members[i].Age = age;
+                    members[i].Phone = phone;
+                    members[i].Email = email;
+
+                    Console.WriteLine("Member updated successfully!");
+                    return;
+                }
+            }
+
+            Console.WriteLine("Member not found.");
+        }
+
+        public void DeleteMember(string memberID)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (members[i].MemberID == memberID)
+                {
+                    for (int j = i; j < count - 1; j++)
+                    {
+                        members[j] = members[j + 1];
+                    }
+
+                    count--;
+                    members[count] = null!;
+
+                    Console.WriteLine("Member deleted successfully!");
+                    return;
+                }
+            }
+
+            Console.WriteLine("Member not found.");
         }
     }
 }

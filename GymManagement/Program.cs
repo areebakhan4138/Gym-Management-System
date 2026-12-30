@@ -1,16 +1,18 @@
-﻿
-using GymManagement;
+﻿using GymManagement;
 
 MemberManager manager = new MemberManager();
 
 int choice = 0;
 
-while (choice != 3)
+while (choice != 6)
 {
     Console.WriteLine("\n===== GYM MANAGEMENT SYSTEM =====");
     Console.WriteLine("1. Add Member");
     Console.WriteLine("2. View Members");
-    Console.WriteLine("3. Exit");
+    Console.WriteLine("3. Search Member");
+    Console.WriteLine("4. Update Member");
+    Console.WriteLine("5. Delete Member");
+    Console.WriteLine("6. Exit");
 
     Console.Write("\nEnter your choice: ");
 
@@ -19,7 +21,6 @@ while (choice != 3)
         if (choice == 1)
         {
             Member member = new Member();
-
 
             Console.Write("Enter Name: ");
             member.Name = Console.ReadLine() ?? "";
@@ -45,6 +46,27 @@ while (choice != 3)
             manager.DisplayMembers();
         }
         else if (choice == 3)
+        {
+            Console.Write("Enter Member ID: ");
+            string id = Console.ReadLine() ?? "";
+
+            manager.SearchMember(id);
+        }
+        else if (choice == 4)
+        {
+            Console.Write("Enter Member ID: ");
+            string id = Console.ReadLine() ?? "";
+
+            manager.UpdateMember(id);
+        }
+        else if (choice == 5)
+        {
+            Console.Write("Enter Member ID: ");
+            string id = Console.ReadLine() ?? "";
+
+            manager.DeleteMember(id);
+        }
+        else if (choice == 6)
         {
             Console.WriteLine("Thank you!");
         }
