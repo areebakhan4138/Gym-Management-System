@@ -21,7 +21,7 @@ namespace GymManagement
             return -1;
         }
 
-        public void MarkCheckIn()
+        public void MarkCheckIn(MemberManager memberManager)
         {
             if (attendanceCount >= records.Length)
             {
@@ -53,6 +53,21 @@ namespace GymManagement
                 return;
             }
 
+            if (memberManager.MemberExists(memberId) == false)
+            {
+                Console.WriteLine("Member not found.");
+                return;
+            }
+
+            for (int i = 0; i < attendanceCount; i++)
+            {
+                if (records[i].GetMemberID() == memberId && records[i].GetDate() == date)
+                {
+                    Console.WriteLine("Attendance already marked for this member on this date.");
+                    return;
+                }
+            }
+
             Attendance newRecord = new Attendance(memberId, date, checkIn, status);
             records[attendanceCount] = newRecord;
             attendanceCount++;
@@ -71,6 +86,18 @@ namespace GymManagement
             if (index == -1)
             {
                 Console.WriteLine("Attendance record not found.");
+                return;
+            }
+
+            if (records[index].GetStatus() == "Absent")
+            {
+                Console.WriteLine("Absent member cannot check out.");
+                return;
+            }
+
+            if (records[index].GetCheckOutTime() != "")
+            {
+                Console.WriteLine("Check out is already marked for this record.");
                 return;
             }
 

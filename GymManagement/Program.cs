@@ -67,9 +67,9 @@ while (choice != 7)
             manager.DeleteMember(id);
         }
         else if (choice == 6)
-{
-    TrainerAttendanceMenu.Run();
-}
+        {
+            TrainerAttendanceMenu.Run(manager);
+        }
         else if (choice == 7)
         {
             Console.WriteLine("Thank you!");

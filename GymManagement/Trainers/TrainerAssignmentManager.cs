@@ -9,7 +9,7 @@ namespace GymManagement
         private string[] memberIds = new string[100];
         private int assignmentCount = 0;
 
-        public void AddAssignment(TrainerManager manager)
+        public void AddAssignment(TrainerManager manager, MemberManager memberManager)
         {
             if (assignmentCount >= trainerIds.Length)
             {
@@ -31,9 +31,9 @@ namespace GymManagement
             Console.Write("Enter Member ID: ");
             string memberId = Convert.ToString(Console.ReadLine()) ?? "";
 
-            if (memberId.Length != 4 || memberId[0] != 'M')
+            if (memberManager.MemberExists(memberId) == false)
             {
-                Console.WriteLine("Invalid Member ID. Example: M001");
+                Console.WriteLine("Member not found.");
                 return;
             }
 
@@ -46,14 +46,22 @@ namespace GymManagement
                 }
             }
 
+            if (manager.HasSpaceForClient(trainerId) == false)
+            {
+                Console.WriteLine("This trainer already has 10 clients.");
+                return;
+            }
+
             trainerIds[assignmentCount] = trainerId;
             memberIds[assignmentCount] = memberId;
             assignmentCount++;
 
+            manager.AddClientToTrainer(trainerId);
+
             Console.WriteLine("Trainer assigned to member successfully.");
         }
 
-        public void RemoveAssignment()
+        public void RemoveAssignment(TrainerManager manager)
         {
             Console.Write("Enter Trainer ID: ");
             string trainerId = Convert.ToString(Console.ReadLine()) ?? "";
@@ -85,6 +93,8 @@ namespace GymManagement
             }
 
             assignmentCount--;
+
+            manager.RemoveClientFromTrainer(trainerId);
 
             Console.WriteLine("Assignment removed successfully.");
         }

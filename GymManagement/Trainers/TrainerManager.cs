@@ -22,7 +22,12 @@ namespace GymManagement
             }
 
             Console.WriteLine("Select Trainer Type: 1. Personal 2. Group");
-            int type = Convert.ToInt32(Console.ReadLine());
+            int type;
+            if (int.TryParse(Console.ReadLine(), out type) == false)
+            {
+                Console.WriteLine("Please enter a number. Trainer not added.");
+                return;
+            }
 
             Console.Write("Enter Name: ");
             string name = Convert.ToString(Console.ReadLine()) ?? "";
@@ -37,13 +42,23 @@ namespace GymManagement
             }
 
             Console.Write("Enter Base Salary: ");
-            double salary = Convert.ToDouble(Console.ReadLine());
+            double salary;
+            if (double.TryParse(Console.ReadLine(), out salary) == false)
+            {
+                Console.WriteLine("Please enter a number. Trainer not added.");
+                return;
+            }
 
             Console.Write("Enter Specialization: ");
             string specialization = Convert.ToString(Console.ReadLine()) ?? "";
 
             Console.Write("Enter Experience Years: ");
-            int years = Convert.ToInt32(Console.ReadLine());
+            int years;
+            if (int.TryParse(Console.ReadLine(), out years) == false)
+            {
+                Console.WriteLine("Please enter a number. Trainer not added.");
+                return;
+            }
 
             if (type == 1)
             {
@@ -54,7 +69,12 @@ namespace GymManagement
             else if (type == 2)
             {
                 Console.Write("Enter Classes Per Month: ");
-                int classes = Convert.ToInt32(Console.ReadLine());
+                int classes;
+                if (int.TryParse(Console.ReadLine(), out classes) == false)
+                {
+                    Console.WriteLine("Please enter a number. Trainer not added.");
+                    return;
+                }
 
                 trainers[trainerCount] = new GroupTrainer(name, phone, salary, specialization, years, classes);
                 trainerCount++;
@@ -129,13 +149,23 @@ namespace GymManagement
             string phone = Convert.ToString(Console.ReadLine()) ?? "";
 
             Console.Write("Enter New Base Salary: ");
-            double salary = Convert.ToDouble(Console.ReadLine());
+            double salary;
+            if (double.TryParse(Console.ReadLine(), out salary) == false)
+            {
+                Console.WriteLine("Please enter a number. Trainer not updated.");
+                return;
+            }
 
             Console.Write("Enter New Specialization: ");
             string specialization = Convert.ToString(Console.ReadLine()) ?? "";
 
             Console.Write("Enter New Experience Years: ");
-            int years = Convert.ToInt32(Console.ReadLine());
+            int years;
+            if (int.TryParse(Console.ReadLine(), out years) == false)
+            {
+                Console.WriteLine("Please enter a number. Trainer not updated.");
+                return;
+            }
 
             trainers[index].SetName(name);
             trainers[index].SetPhone(phone);
@@ -168,33 +198,38 @@ namespace GymManagement
             Console.WriteLine("Trainer deleted successfully.");
         }
 
-        public void AssignClient()
+        public bool HasSpaceForClient(string trainerId)
         {
-            Console.Write("Enter Trainer ID: ");
-            string trainerId = Convert.ToString(Console.ReadLine()) ?? "";
             int index = SearchTrainer(trainerId);
 
             if (index == -1)
             {
-                Console.WriteLine("Trainer not found.");
+                return false;
             }
-            else
+
+            if (trainers[index].GetClientCount() >= 10)
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        public void AddClientToTrainer(string trainerId)
+        {
+            int index = SearchTrainer(trainerId);
+
+            if (index != -1)
             {
                 trainers[index].AddClient();
             }
         }
 
-        public void RemoveClient()
+        public void RemoveClientFromTrainer(string trainerId)
         {
-            Console.Write("Enter Trainer ID: ");
-            string trainerId = Convert.ToString(Console.ReadLine()) ?? "";
             int index = SearchTrainer(trainerId);
 
-            if (index == -1)
-            {
-                Console.WriteLine("Trainer not found.");
-            }
-            else
+            if (index != -1)
             {
                 trainers[index].RemoveClient();
             }
