@@ -1,18 +1,30 @@
 ﻿using GymManagement;
 
 MemberManager manager = new MemberManager();
+MembershipManager membershipManager = new MembershipManager();
+PaymentManager paymentManager = new PaymentManager();
+DataStorage.LoadAll(manager, membershipManager, paymentManager);
+membershipManager.SetMemberValidator(manager.MemberExists);
+
+paymentManager.SetValidators(
+    manager.MemberExists,
+    membershipManager.GetMembershipByID
+);
 
 int choice = 0;
 
-while (choice != 7)
+while (choice != 9)
 {
+    Console.WriteLine("\n===== GYM MANAGEMENT SYSTEM =====");
     Console.WriteLine("1. Add Member");
     Console.WriteLine("2. View Members");
     Console.WriteLine("3. Search Member");
     Console.WriteLine("4. Update Member");
     Console.WriteLine("5. Delete Member");
     Console.WriteLine("6. Trainers & Attendance");
-    Console.WriteLine("7. Exit");
+    Console.WriteLine("7. Membership Management");
+    Console.WriteLine("8. Payment Management");
+    Console.WriteLine("9. Exit");
 
     Console.Write("\nEnter your choice: ");
 
@@ -67,10 +79,18 @@ while (choice != 7)
             manager.DeleteMember(id);
         }
         else if (choice == 6)
-{
-    TrainerAttendanceMenu.Run();
-}
+        {
+            TrainerAttendanceMenu.Run();
+        }
         else if (choice == 7)
+        {
+            MembershipMenu.Run(membershipManager, paymentManager);
+        }
+        else if (choice == 8)
+        {
+            PaymentMenu.Run(paymentManager);
+        }
+        else if (choice == 9)
         {
             Console.WriteLine("Thank you!");
         }
@@ -84,4 +104,5 @@ while (choice != 7)
         Console.WriteLine("Please enter a number!");
         choice = 0;
     }
+    DataStorage.SaveAll(manager, membershipManager, paymentManager);
 }
