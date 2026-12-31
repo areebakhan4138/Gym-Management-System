@@ -5,11 +5,12 @@ namespace GymManagement
 {
     public class TrainerAttendanceMenu
     {
+        private static TrainerManager trainerManager = new TrainerManager();
+        private static AttendanceManager attendanceManager = new AttendanceManager();
+        private static TrainerAssignmentManager assignmentManager = new TrainerAssignmentManager();
+
         public static void Run()
         {
-            TrainerManager trainerManager = new TrainerManager();
-            AttendanceManager attendanceManager = new AttendanceManager();
-            TrainerAssignmentManager assignmentManager = new TrainerAssignmentManager();
 
             int choice = -1;
 
@@ -59,13 +60,27 @@ namespace GymManagement
                         Console.Write("Enter Trainer ID: ");
                         string id = Console.ReadLine() ?? "";
                         int result = trainerManager.SearchTrainer(id);
-                        Console.WriteLine(result == -1 ? "Not found" : "Trainer found");
+                        if (result == -1)
+                        {
+                            Console.WriteLine("Not found");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Trainer found");
+                        }
                         break;
                     case 4:
                         Console.Write("Enter Trainer Name: ");
                         string name = Console.ReadLine() ?? "";
                         int nameResult = trainerManager.SearchTrainer(name, true);
-                        Console.WriteLine(nameResult == -1 ? "Not found" : "Trainer found");
+                        if (nameResult == -1)
+                        {
+                            Console.WriteLine("Not found");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Trainer found");
+                        }
                         break;
                     case 5:
                         trainerManager.UpdateTrainer();

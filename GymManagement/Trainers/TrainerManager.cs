@@ -29,6 +29,12 @@ namespace GymManagement
 
             Console.Write("Enter Phone: ");
             string phone = Convert.ToString(Console.ReadLine()) ?? "";
+            
+            if (phone.Length != 11)
+            {
+                Console.WriteLine("Phone number must be 11 digits. Trainer not added.");
+                return;
+            }
 
             Console.Write("Enter Base Salary: ");
             double salary = Convert.ToDouble(Console.ReadLine());
