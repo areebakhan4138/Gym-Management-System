@@ -27,6 +27,19 @@ namespace GymManagement
             }
         }
 
+        public bool MemberExists(string memberID)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (members[i].MemberID == memberID)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public void DisplayMembers()
         {
             if (count == 0)
@@ -120,18 +133,6 @@ namespace GymManagement
             }
 
             Console.WriteLine("Member not found.");
-        }
-        public bool MemberExists(string memberID)
-        {
-            for (int i = 0; i < count; i++)
-            {
-                if (members[i].MemberID == memberID)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
         public List<Member> GetAllMembers()
         {
