@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 namespace GymManagement
 {
     public class MemberManager
@@ -131,6 +133,36 @@ namespace GymManagement
             }
 
             Console.WriteLine("Member not found.");
+        }
+        public List<Member> GetAllMembers()
+        {
+            List<Member> memberList = new List<Member>();
+
+            for (int i = 0; i < count; i++)
+            {
+                memberList.Add(members[i]);
+            }
+
+            return memberList;
+        }
+
+        public void LoadMembers(List<Member> savedMembers)
+        {
+            count = Math.Min(savedMembers.Count, members.Length);
+            nextID = 1;
+
+            for (int i = 0; i < count; i++)
+            {
+                members[i] = savedMembers[i];
+
+                string id = members[i].MemberID;
+
+                if (id.StartsWith("M") &&
+                    int.TryParse(id.Substring(1), out int number))
+                {
+                    nextID = Math.Max(nextID, number + 1);
+                }
+            }
         }
     }
 }
