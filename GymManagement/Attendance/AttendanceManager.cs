@@ -1,4 +1,3 @@
-
 using System;
 
 namespace GymManagement
@@ -61,7 +60,8 @@ namespace GymManagement
 
             for (int i = 0; i < attendanceCount; i++)
             {
-                if (records[i].GetMemberID() == memberId && records[i].GetDate() == date)
+                if (records[i].GetMemberID() == memberId &&
+                    records[i].GetDate() == date)
                 {
                     Console.WriteLine("Attendance already marked for this member on this date.");
                     return;
@@ -140,7 +140,8 @@ namespace GymManagement
 
             for (int i = 0; i < attendanceCount; i++)
             {
-                if (records[i].GetMemberID() == memberId && records[i].GetDate() == date)
+                if (records[i].GetMemberID() == memberId &&
+                    records[i].GetDate() == date)
                 {
                     records[i].ShowAttendance();
                     found = true;
@@ -184,7 +185,8 @@ namespace GymManagement
                 {
                     totalDays++;
 
-                    if (records[i].GetStatus() == "Present" || records[i].GetStatus() == "Late")
+                    if (records[i].GetStatus() == "Present" ||
+                        records[i].GetStatus() == "Late")
                     {
                         presentDays++;
                     }
@@ -243,117 +245,114 @@ namespace GymManagement
         }
 
         public int GetAttendanceCount()
-       {
-           return attendanceCount;
-        }
-       
-public void DeleteAttendance()
-{
-    Console.Write("Enter Attendance ID: ");
-    string id = Convert.ToString(Console.ReadLine()) ?? "";
-
-    int index = SearchAttendance(id);
-
-    if (index == -1)
-    {
-        Console.WriteLine("Attendance not found.");
-        return;
-    }
-
-    for (int i = index; i < attendanceCount - 1; i++)
-    {
-        records[i] = records[i + 1];
-    }
-
-    attendanceCount--;
-
-    Console.WriteLine("Attendance deleted successfully.");
-}
-
-public void ViewPresentList()
-{
-    bool found = false;
-
-    Console.WriteLine("PRESENT MEMBERS LIST");
-
-    for (int i = 0; i < attendanceCount; i++)
-    {
-        if (records[i].GetStatus() == "Present")
         {
-            records[i].ShowAttendance();
-            found = true;
+            return attendanceCount;
         }
-    }
 
-    if (found == false)
-    {
-        Console.WriteLine("No present members found.");
-    }
-}
-
-public void ViewLateList()
-{
-    bool found = false;
-
-    Console.WriteLine("LATE MEMBERS LIST");
-
-    for (int i = 0; i < attendanceCount; i++)
-    {
-        if (records[i].GetStatus() == "Late")
+        public void DeleteAttendance()
         {
-            records[i].ShowAttendance();
-            found = true;
-        }
-    }
+            Console.Write("Enter Attendance ID: ");
+            string id = Convert.ToString(Console.ReadLine()) ?? "";
 
-    if (found == false)
-    {
-        Console.WriteLine("No late members found.");
-    }
-}
+            int index = SearchAttendance(id);
 
-public void ViewDailySummary(string date)
-{
-    int present = 0;
-    int late = 0;
-    int absent = 0;
-
-    for (int i = 0; i < attendanceCount; i++)
-    {
-        if (records[i].GetDate() == date)
-        {
-            if (records[i].GetStatus() == "Present")
+            if (index == -1)
             {
-                present++;
+                Console.WriteLine("Attendance not found.");
+                return;
             }
-            else if (records[i].GetStatus() == "Late")
+
+            for (int i = index; i < attendanceCount - 1; i++)
             {
-                late++;
+                records[i] = records[i + 1];
             }
-            else if (records[i].GetStatus() == "Absent")
+
+            attendanceCount--;
+
+            Console.WriteLine("Attendance deleted successfully.");
+        }
+
+        public void ViewPresentList()
+        {
+            bool found = false;
+
+            Console.WriteLine("PRESENT MEMBERS LIST");
+
+            for (int i = 0; i < attendanceCount; i++)
             {
-                absent++;
+                if (records[i].GetStatus() == "Present")
+                {
+                    records[i].ShowAttendance();
+                    found = true;
+                }
+            }
+
+            if (found == false)
+            {
+                Console.WriteLine("No present members found.");
             }
         }
+
+        public void ViewLateList()
+        {
+            bool found = false;
+
+            Console.WriteLine("LATE MEMBERS LIST");
+
+            for (int i = 0; i < attendanceCount; i++)
+            {
+                if (records[i].GetStatus() == "Late")
+                {
+                    records[i].ShowAttendance();
+                    found = true;
+                }
+            }
+
+            if (found == false)
+            {
+                Console.WriteLine("No late members found.");
+            }
+        }
+
+        public void ViewDailySummary(string date)
+        {
+            int present = 0;
+            int late = 0;
+            int absent = 0;
+
+            for (int i = 0; i < attendanceCount; i++)
+            {
+                if (records[i].GetDate() == date)
+                {
+                    if (records[i].GetStatus() == "Present")
+                    {
+                        present++;
+                    }
+                    else if (records[i].GetStatus() == "Late")
+                    {
+                        late++;
+                    }
+                    else if (records[i].GetStatus() == "Absent")
+                    {
+                        absent++;
+                    }
+                }
+            }
+
+            Console.WriteLine("DAILY ATTENDANCE SUMMARY");
+            Console.WriteLine("Date: " + date);
+            Console.WriteLine("Present: " + present);
+            Console.WriteLine("Late: " + late);
+            Console.WriteLine("Absent: " + absent);
+            Console.WriteLine("Total: " + (present + late + absent));
+        }
+
+        public void ShowDailySummary()
+        {
+            Console.Write("Enter Date: ");
+            string date = Convert.ToString(Console.ReadLine()) ?? "";
+
+            ViewDailySummary(date);
+        }
     }
-
-    Console.WriteLine("DAILY ATTENDANCE SUMMARY");
-    Console.WriteLine("Date: " + date);
-    Console.WriteLine("Present: " + present);
-    Console.WriteLine("Late: " + late);
-    Console.WriteLine("Absent: " + absent);
-    Console.WriteLine("Total: " + (present + late + absent));
-}
-
-public void ShowDailySummary()
-{
-    Console.Write("Enter Date: ");
-    string date = Convert.ToString(Console.ReadLine()) ?? "";
-
-    ViewDailySummary(date);
-}
- 
-    }
-    
-    
 }
