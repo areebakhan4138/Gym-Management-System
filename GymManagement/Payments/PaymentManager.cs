@@ -4,7 +4,7 @@ namespace GymManagement
 {
     public class PaymentManager
     {
-        private Payment[] payments = new Payment[100];
+        private Payment[] payments = new Payment[1000];
         private int count = 0;
         private int nextID = 1;
 
@@ -36,6 +36,19 @@ namespace GymManagement
             }
 
             return null;
+        }
+        public bool HasPaymentsForMembership(string membershipID)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (payments[i].MembershipID.Equals(
+                    membershipID, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public void AddPayment(Payment newPayment)
@@ -91,7 +104,8 @@ namespace GymManagement
                 return;
             }
 
-            if (membership.MemberID != newPayment.MemberID)
+            if (!membership.MemberID.Equals(
+    newPayment.MemberID, StringComparison.OrdinalIgnoreCase))
             {
                 Console.WriteLine("Membership does not belong to this member!");
                 return;
@@ -99,8 +113,7 @@ namespace GymManagement
 
             if (count >= payments.Length)
             {
-                Console.WriteLine("Payment limit reached!");
-                return;
+                Array.Resize(ref payments, payments.Length * 2);
             }
 
             newPayment.PaymentID = "P" + nextID.ToString("D3");
@@ -263,11 +276,13 @@ namespace GymManagement
                 return;
             }
 
-            if (membership.MemberID != payment.MemberID)
+            if (!membership.MemberID.Equals(
+    payment.MemberID, StringComparison.OrdinalIgnoreCase))
             {
                 Console.WriteLine("Membership and member do not match!");
                 return;
             }
+            
 
             payment.Status = "Paid";
 
@@ -424,7 +439,12 @@ namespace GymManagement
         }
         public void LoadPayments(List<Payment> savedPayments)
         {
-            count = Math.Min(savedPayments.Count, payments.Length);
+            count = savedPayments.Count;
+
+            if (count > payments.Length)
+            {
+                Array.Resize(ref payments, count);
+            }
             nextID = 1;
 
             for (int i = 0; i < count; i++)

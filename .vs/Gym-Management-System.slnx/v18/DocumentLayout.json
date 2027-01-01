@@ -1,0 +1,156 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GymManagement\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Payments\\PaymentManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GymManagement\\Payments\\PaymentManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Payments\\Payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GymManagement\\Payments\\Payment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Memberships\\MembershipManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GymManagement\\Memberships\\MembershipManager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Memberships\\Membership.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GymManagement\\Memberships\\Membership.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Trainers\\GymStaff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GymManagement\\Trainers\\GymStaff.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Trainers\\Trainer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GymManagement\\Trainers\\Trainer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\GymManagement.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GymManagement\\GymManagement.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Program.cs",
+              "RelativeDocumentMoniker": "GymManagement\\Program.cs",
+              "ToolTip": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Program.cs",
+              "RelativeToolTip": "GymManagement\\Program.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAAAFIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-30T22:43:05.561Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PaymentManager.cs",
+              "DocumentMoniker": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Payments\\PaymentManager.cs",
+              "RelativeDocumentMoniker": "GymManagement\\Payments\\PaymentManager.cs",
+              "ToolTip": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Payments\\PaymentManager.cs",
+              "RelativeToolTip": "GymManagement\\Payments\\PaymentManager.cs",
+              "ViewState": "AgIAAKsAAAAAAAAAAAAYwMkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-30T22:36:39.059Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Payment.cs",
+              "DocumentMoniker": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Payments\\Payment.cs",
+              "RelativeDocumentMoniker": "GymManagement\\Payments\\Payment.cs",
+              "ToolTip": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Payments\\Payment.cs",
+              "RelativeToolTip": "GymManagement\\Payments\\Payment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-30T22:26:01.053Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MembershipManager.cs",
+              "DocumentMoniker": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Memberships\\MembershipManager.cs",
+              "RelativeDocumentMoniker": "GymManagement\\Memberships\\MembershipManager.cs",
+              "ToolTip": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Memberships\\MembershipManager.cs",
+              "RelativeToolTip": "GymManagement\\Memberships\\MembershipManager.cs",
+              "ViewState": "AgIAANAAAAAAAAAAAAAYwO4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-30T21:52:18.483Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Membership.cs",
+              "DocumentMoniker": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Memberships\\Membership.cs",
+              "RelativeDocumentMoniker": "GymManagement\\Memberships\\Membership.cs",
+              "ToolTip": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Memberships\\Membership.cs",
+              "RelativeToolTip": "GymManagement\\Memberships\\Membership.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-30T21:48:42.291Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "GymStaff.cs",
+              "DocumentMoniker": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Trainers\\GymStaff.cs",
+              "RelativeDocumentMoniker": "GymManagement\\Trainers\\GymStaff.cs",
+              "ToolTip": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Trainers\\GymStaff.cs",
+              "RelativeToolTip": "GymManagement\\Trainers\\GymStaff.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAAAEsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-30T21:38:40.675Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Trainer.cs",
+              "DocumentMoniker": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Trainers\\Trainer.cs",
+              "RelativeDocumentMoniker": "GymManagement\\Trainers\\Trainer.cs",
+              "ToolTip": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\Trainers\\Trainer.cs",
+              "RelativeToolTip": "GymManagement\\Trainers\\Trainer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-30T21:37:10.483Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "GymManagement.csproj",
+              "DocumentMoniker": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\GymManagement.csproj",
+              "RelativeDocumentMoniker": "GymManagement\\GymManagement.csproj",
+              "ToolTip": "C:\\Users\\786\\source\\repos\\Gym-Management-System\\GymManagement\\GymManagement.csproj",
+              "RelativeToolTip": "GymManagement\\GymManagement.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-30T21:34:11.372Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

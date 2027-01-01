@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\GymManagement",
+    "\\GymManagement\\Memberships",
+    "\\GymManagement\\Payments",
+    "\\GymManagement\\Trainers"
+  ],
+  "SelectedNode": "\\GymManagement\\Memberships\\MembershipManager.cs",
+  "PreviewInSolutionExplorer": false
+}

@@ -5,7 +5,7 @@ namespace GymManagement
 {
     public class MembershipManager
     {
-        private Membership[] memberships = new Membership[100];
+        private Membership[] memberships = new Membership[1000];
         private int count = 0;
         private int nextID = 1;
         private Func<string, bool>? memberValidator;
@@ -210,12 +210,19 @@ namespace GymManagement
             Console.WriteLine("Membership updated successfully!");
         }
 
-        public void DeleteMembership(string id)
+        public void DeleteMembership(string id, PaymentManager paymentManager)
         {
             for (int i = 0; i < count; i++)
             {
-                if (memberships[i].MembershipID == id)
+                if (memberships[i].MembershipID.Equals(
+                    id, StringComparison.OrdinalIgnoreCase))
                 {
+                    if (paymentManager.HasPaymentsForMembership(id))
+                    {
+                        Console.WriteLine("Cannot delete membership because payments are linked to it!");
+                        return;
+                    }
+
                     for (int j = i; j < count - 1; j++)
                     {
                         memberships[j] = memberships[j + 1];
@@ -231,7 +238,6 @@ namespace GymManagement
 
             Console.WriteLine("Membership not found.");
         }
-
         public void RenewMembership(string id, int additionalMonths)
         {
             Membership? membership = GetMembershipByID(id);
@@ -429,7 +435,12 @@ namespace GymManagement
 
         public void LoadMemberships(List<Membership> savedMemberships)
         {
-            count = Math.Min(savedMemberships.Count, memberships.Length);
+            count = savedMemberships.Count;
+
+            if (count > memberships.Length)
+            {
+                Array.Resize(ref memberships, count);
+            }
             nextID = 1;
 
             for (int i = 0; i < count; i++)

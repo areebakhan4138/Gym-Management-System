@@ -97,7 +97,7 @@ namespace GymManagement
 
                     case 5:
                         Console.Write("Enter Membership ID: ");
-                        manager.DeleteMembership(Console.ReadLine() ?? "");
+                        manager.DeleteMembership(Console.ReadLine() ?? "", paymentManager);
                         break;
 
                     case 6:
