@@ -1,4 +1,6 @@
+
 using System;
+using System.Collections.Generic;
 
 namespace GymManagement
 {
@@ -16,9 +18,21 @@ namespace GymManagement
                 return;
             }
 
+            if (item == null)
+            {
+                Console.WriteLine("Invalid equipment!");
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(item.Name))
             {
                 Console.WriteLine("Invalid name!");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(item.Category))
+            {
+                Console.WriteLine("Invalid category!");
                 return;
             }
 
@@ -28,6 +42,8 @@ namespace GymManagement
                 return;
             }
 
+            item.Name = item.Name.Trim();
+            item.Category = item.Category.Trim();
             item.EquipmentID = "E" + nextID.ToString("D3");
             nextID++;
 
@@ -38,6 +54,47 @@ namespace GymManagement
 
             Console.WriteLine("Equipment added!");
             Console.WriteLine("ID: " + item.EquipmentID);
+        }
+
+        public List<Equipment> GetAllEquipment()
+        {
+            List<Equipment> list = new List<Equipment>();
+
+            for (int i = 0; i < count; i++)
+            {
+                list.Add(equipment[i]);
+            }
+
+            return list;
+        }
+
+        public void LoadEquipment(List<Equipment> items)
+        {
+            count = 0;
+            nextID = 1;
+
+            if (items == null)
+                return;
+
+            foreach (Equipment item in items)
+            {
+                if (count >= equipment.Length)
+                    break;
+
+                if (item == null)
+                    continue;
+
+                equipment[count] = item;
+                count++;
+
+                if (item.EquipmentID != null &&
+                    item.EquipmentID.StartsWith("E") &&
+                    int.TryParse(item.EquipmentID.Substring(1), out int id))
+                {
+                    if (id >= nextID)
+                        nextID = id + 1;
+                }
+            }
         }
 
         private void DisplayDetails(Equipment item)
@@ -65,6 +122,8 @@ namespace GymManagement
 
         public void SearchEquipment(string id)
         {
+            id = (id ?? "").Trim().ToUpper();
+
             for (int i = 0; i < count; i++)
             {
                 if (equipment[i].EquipmentID == id)
@@ -79,12 +138,19 @@ namespace GymManagement
 
         public void SearchByName(string name)
         {
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                Console.WriteLine("Invalid search name!");
+                return;
+            }
+
+            name = name.Trim();
             bool found = false;
 
             for (int i = 0; i < count; i++)
             {
-                if (equipment[i].Name.ToLower()
-                    .Contains(name.ToLower()))
+                if (equipment[i].Name.Contains(name,
+                    StringComparison.OrdinalIgnoreCase))
                 {
                     DisplayDetails(equipment[i]);
                     found = true;
@@ -99,6 +165,8 @@ namespace GymManagement
 
         public void UpdateEquipment(string id)
         {
+            id = (id ?? "").Trim().ToUpper();
+
             for (int i = 0; i < count; i++)
             {
                 if (equipment[i].EquipmentID == id)
@@ -110,13 +178,7 @@ namespace GymManagement
                     string category = Console.ReadLine() ?? "";
 
                     Console.Write("Enter new quantity: ");
-
-                    if (!int.TryParse(Console.ReadLine(),
-                        out int quantity) || quantity <= 0)
-                    {
-                        Console.WriteLine("Invalid quantity!");
-                        return;
-                    }
+                    string quantityInput = Console.ReadLine() ?? "";
 
                     if (string.IsNullOrWhiteSpace(name))
                     {
@@ -124,8 +186,21 @@ namespace GymManagement
                         return;
                     }
 
-                    equipment[i].Name = name;
-                    equipment[i].Category = category;
+                    if (string.IsNullOrWhiteSpace(category))
+                    {
+                        Console.WriteLine("Invalid category!");
+                        return;
+                    }
+
+                    if (!int.TryParse(quantityInput, out int quantity) ||
+                        quantity <= 0)
+                    {
+                        Console.WriteLine("Invalid quantity!");
+                        return;
+                    }
+
+                    equipment[i].Name = name.Trim();
+                    equipment[i].Category = category.Trim();
                     equipment[i].Quantity = quantity;
 
                     Console.WriteLine("Equipment updated!");
@@ -138,6 +213,8 @@ namespace GymManagement
 
         public void DeleteEquipment(string id)
         {
+            id = (id ?? "").Trim().ToUpper();
+
             for (int i = 0; i < count; i++)
             {
                 if (equipment[i].EquipmentID == id)
@@ -160,6 +237,8 @@ namespace GymManagement
 
         public void ChangeStatus(string id)
         {
+            id = (id ?? "").Trim().ToUpper();
+
             for (int i = 0; i < count; i++)
             {
                 if (equipment[i].EquipmentID == id)
@@ -168,14 +247,18 @@ namespace GymManagement
                     {
                         equipment[i].Status = "Maintenance";
                     }
-                    else
+                    else if (equipment[i].Status == "Maintenance")
                     {
                         equipment[i].Status = "Available";
                     }
+                    else
+                    {
+                        Console.WriteLine("Invalid equipment status!");
+                        return;
+                    }
 
                     Console.WriteLine("Status updated!");
-                    Console.WriteLine("Status: " +
-                        equipment[i].Status);
+                    Console.WriteLine("Status: " + equipment[i].Status);
 
                     return;
                 }
@@ -217,7 +300,7 @@ namespace GymManagement
                 {
                     available++;
                 }
-                else
+                else if (equipment[i].Status == "Maintenance")
                 {
                     maintenance++;
                 }

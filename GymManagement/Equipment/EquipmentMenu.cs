@@ -1,15 +1,12 @@
+
 using System;
 
 namespace GymManagement
 {
     public class EquipmentMenu
     {
-
-        private static EquipmentManager manager = new EquipmentManager();
-        public static void Run()
+        public static void Run(EquipmentManager manager)
         {
-            
-
             while (true)
             {
                 Console.WriteLine("\n--- Equipment Management ---");
@@ -40,8 +37,7 @@ namespace GymManagement
 
                         Console.Write("Enter Quantity: ");
 
-                        if (!int.TryParse(Console.ReadLine(),
-                            out int quantity))
+                        if (!int.TryParse(Console.ReadLine(), out int quantity))
                         {
                             Console.WriteLine("Invalid quantity!");
                             break;
@@ -57,32 +53,27 @@ namespace GymManagement
 
                     case "3":
                         Console.Write("Enter ID: ");
-                        manager.SearchEquipment(
-                            Console.ReadLine() ?? "");
+                        manager.SearchEquipment(Console.ReadLine() ?? "");
                         break;
 
                     case "4":
                         Console.Write("Enter Name: ");
-                        manager.SearchByName(
-                            Console.ReadLine() ?? "");
+                        manager.SearchByName(Console.ReadLine() ?? "");
                         break;
 
                     case "5":
                         Console.Write("Enter ID: ");
-                        manager.UpdateEquipment(
-                            Console.ReadLine() ?? "");
+                        manager.UpdateEquipment(Console.ReadLine() ?? "");
                         break;
 
                     case "6":
                         Console.Write("Enter ID: ");
-                        manager.DeleteEquipment(
-                            Console.ReadLine() ?? "");
+                        manager.DeleteEquipment(Console.ReadLine() ?? "");
                         break;
 
                     case "7":
                         Console.Write("Enter ID: ");
-                        manager.ChangeStatus(
-                            Console.ReadLine() ?? "");
+                        manager.ChangeStatus(Console.ReadLine() ?? "");
                         break;
 
                     case "8":

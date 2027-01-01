@@ -1,5 +1,8 @@
+
 using System;
 using System.Collections.Generic;
+using System.Net.Mail;
+using System.Linq;
 
 namespace GymManagement
 {
@@ -9,15 +12,52 @@ namespace GymManagement
         private int count = 0;
         private int nextID = 1;
 
-        // Check duplicate phone
+        // Validate Age
+        public bool IsValidAge(int age)
+        {
+            return age >= 10 && age <= 100;
+        }
+
+        // Validate Phone
+        public bool IsValidPhone(string phone)
+        {
+            return phone != null &&
+                phone.Length == 11 &&
+                phone.All(c => c >= '0' && c <= '9');
+        }
+
+        // Validate Email
+        public bool IsValidEmail(string email)
+        {
+            return MailAddress.TryCreate(email, out var address)
+                && address.Address == email
+                && email.Contains("@");
+        }
+
+        // Check Duplicate Email
+        public bool IsDuplicateEmail(string email, string excludeID = "")
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (!string.Equals(members[i].MemberID, excludeID,
+                    StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(members[i].Email, email,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // Check Duplicate Phone
         public bool IsDuplicatePhone(string phone)
         {
             for (int i = 0; i < count; i++)
             {
                 if (members[i].Phone == phone)
-                {
                     return true;
-                }
             }
 
             return false;
@@ -38,15 +78,37 @@ namespace GymManagement
                 return;
             }
 
-            if (newMember.Age <= 0)
+            newMember.Name = newMember.Name.Trim();
+            newMember.Phone = newMember.Phone?.Trim() ?? "";
+            newMember.Email = newMember.Email?.Trim() ?? "";
+
+            if (!IsValidAge(newMember.Age))
             {
-                Console.WriteLine("Invalid age!");
+                Console.WriteLine("Age must be between 10 and 100!");
+                return;
+            }
+
+            if (!IsValidPhone(newMember.Phone))
+            {
+                Console.WriteLine("Phone must contain 11 digits!");
                 return;
             }
 
             if (IsDuplicatePhone(newMember.Phone))
             {
                 Console.WriteLine("Phone already registered!");
+                return;
+            }
+
+            if (!IsValidEmail(newMember.Email))
+            {
+                Console.WriteLine("Invalid email format!");
+                return;
+            }
+
+            if (IsDuplicateEmail(newMember.Email))
+            {
+                Console.WriteLine("Email already registered!");
                 return;
             }
 
@@ -71,18 +133,13 @@ namespace GymManagement
             Console.WriteLine("Age: " + member.Age);
             Console.WriteLine("Phone: " + member.Phone);
             Console.WriteLine("Email: " + member.Email);
-
             Console.WriteLine("Joining Date: " +
                 member.JoiningDate.ToShortDateString());
 
             if (member.IsActive)
-            {
                 Console.WriteLine("Status: Active");
-            }
             else
-            {
                 Console.WriteLine("Status: Inactive");
-            }
         }
 
         // Check Member Exists
@@ -90,10 +147,9 @@ namespace GymManagement
         {
             for (int i = 0; i < count; i++)
             {
-                if (members[i].MemberID == memberID)
-                {
+                if (string.Equals(members[i].MemberID, memberID?.Trim(),
+                    StringComparison.OrdinalIgnoreCase))
                     return true;
-                }
             }
 
             return false;
@@ -109,9 +165,7 @@ namespace GymManagement
             }
 
             for (int i = 0; i < count; i++)
-            {
                 DisplayMemberDetails(members[i]);
-            }
         }
 
         // Search Member by ID
@@ -119,7 +173,8 @@ namespace GymManagement
         {
             for (int i = 0; i < count; i++)
             {
-                if (members[i].MemberID == memberID)
+                if (string.Equals(members[i].MemberID, memberID?.Trim(),
+                    StringComparison.OrdinalIgnoreCase))
                 {
                     Console.WriteLine("\nMember Found!");
                     DisplayMemberDetails(members[i]);
@@ -133,12 +188,19 @@ namespace GymManagement
         // Search Member by Name
         public void SearchByName(string name)
         {
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                Console.WriteLine("Please enter a name.");
+                return;
+            }
+
             bool found = false;
+            name = name.Trim();
 
             for (int i = 0; i < count; i++)
             {
-                if (members[i].Name.ToLower()
-                    .Contains(name.ToLower()))
+                if (members[i].Name.Contains(name,
+                    StringComparison.OrdinalIgnoreCase))
                 {
                     DisplayMemberDetails(members[i]);
                     found = true;
@@ -146,14 +208,14 @@ namespace GymManagement
             }
 
             if (!found)
-            {
                 Console.WriteLine("No matching member found.");
-            }
         }
 
         // Search Member by Phone
         public void SearchByPhone(string phone)
         {
+            phone = phone?.Trim() ?? "";
+
             for (int i = 0; i < count; i++)
             {
                 if (members[i].Phone == phone)
@@ -171,10 +233,11 @@ namespace GymManagement
         {
             for (int i = 0; i < count; i++)
             {
-                if (members[i].MemberID == memberID)
+                if (string.Equals(members[i].MemberID, memberID?.Trim(),
+                    StringComparison.OrdinalIgnoreCase))
                 {
                     Console.Write("Enter New Name: ");
-                    string name = Console.ReadLine() ?? "";
+                    string name = (Console.ReadLine() ?? "").Trim();
 
                     if (string.IsNullOrWhiteSpace(name))
                     {
@@ -183,16 +246,21 @@ namespace GymManagement
                     }
 
                     Console.Write("Enter New Age: ");
-
-                    if (!int.TryParse(Console.ReadLine(),
-                        out int age) || age <= 0)
+                    if (!int.TryParse(Console.ReadLine(), out int age)
+                        || !IsValidAge(age))
                     {
-                        Console.WriteLine("Invalid age!");
+                        Console.WriteLine("Invalid age! (10-100)");
                         return;
                     }
 
                     Console.Write("Enter New Phone: ");
-                    string phone = Console.ReadLine() ?? "";
+                    string phone = (Console.ReadLine() ?? "").Trim();
+
+                    if (!IsValidPhone(phone))
+                    {
+                        Console.WriteLine("Phone must contain 11 digits!");
+                        return;
+                    }
 
                     for (int j = 0; j < count; j++)
                     {
@@ -204,7 +272,19 @@ namespace GymManagement
                     }
 
                     Console.Write("Enter New Email: ");
-                    string email = Console.ReadLine() ?? "";
+                    string email = (Console.ReadLine() ?? "").Trim();
+
+                    if (!IsValidEmail(email))
+                    {
+                        Console.WriteLine("Invalid email format!");
+                        return;
+                    }
+
+                    if (IsDuplicateEmail(email, members[i].MemberID))
+                    {
+                        Console.WriteLine("Duplicate email!");
+                        return;
+                    }
 
                     members[i].Name = name;
                     members[i].Age = age;
@@ -224,12 +304,11 @@ namespace GymManagement
         {
             for (int i = 0; i < count; i++)
             {
-                if (members[i].MemberID == memberID)
+                if (string.Equals(members[i].MemberID, memberID?.Trim(),
+                    StringComparison.OrdinalIgnoreCase))
                 {
                     for (int j = i; j < count - 1; j++)
-                    {
                         members[j] = members[j + 1];
-                    }
 
                     count--;
                     members[count] = null!;
@@ -247,18 +326,15 @@ namespace GymManagement
         {
             for (int i = 0; i < count; i++)
             {
-                if (members[i].MemberID == memberID)
+                if (string.Equals(members[i].MemberID, memberID?.Trim(),
+                    StringComparison.OrdinalIgnoreCase))
                 {
                     members[i].IsActive = !members[i].IsActive;
 
                     if (members[i].IsActive)
-                    {
                         Console.WriteLine("Member is now Active.");
-                    }
                     else
-                    {
                         Console.WriteLine("Member is now Inactive.");
-                    }
 
                     return;
                 }
@@ -282,9 +358,7 @@ namespace GymManagement
             }
 
             if (!found)
-            {
                 Console.WriteLine("No active members found.");
-            }
         }
 
         // Display Inactive Members
@@ -302,9 +376,7 @@ namespace GymManagement
             }
 
             if (!found)
-            {
                 Console.WriteLine("No inactive members found.");
-            }
         }
 
         // Member Statistics
@@ -316,13 +388,9 @@ namespace GymManagement
             for (int i = 0; i < count; i++)
             {
                 if (members[i].IsActive)
-                {
                     active++;
-                }
                 else
-                {
                     inactive++;
-                }
             }
 
             Console.WriteLine("\n--- Member Statistics ---");
@@ -339,9 +407,7 @@ namespace GymManagement
             List<Member> memberList = new List<Member>();
 
             for (int i = 0; i < count; i++)
-            {
                 memberList.Add(members[i]);
-            }
 
             return memberList;
         }

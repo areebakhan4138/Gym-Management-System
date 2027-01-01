@@ -1,11 +1,18 @@
-﻿using GymManagement;
+﻿
+using GymManagement;
 
 MemberManager manager = new MemberManager();
 MembershipManager membershipManager = new MembershipManager();
 PaymentManager paymentManager = new PaymentManager();
+EquipmentManager equipmentManager = new EquipmentManager();
 
 // Load saved data
-DataStorage.LoadAll(manager, membershipManager, paymentManager);
+DataStorage.LoadAll(
+    manager,
+    membershipManager,
+    paymentManager,
+    equipmentManager
+);
 
 // Set validators
 membershipManager.SetMemberValidator(manager.MemberExists);
@@ -49,9 +56,10 @@ while (choice != 11)
 
         Console.Write("Enter Age: ");
 
-        if (!int.TryParse(Console.ReadLine(), out int age) || age <= 0)
+        if (!int.TryParse(Console.ReadLine(), out int age)
+            || !manager.IsValidAge(age))
         {
-            Console.WriteLine("Invalid age!");
+            Console.WriteLine("Invalid age! (10-100)");
             continue;
         }
 
@@ -93,7 +101,7 @@ while (choice != 11)
     }
     else if (choice == 7)
     {
-        EquipmentMenu.Run();
+        EquipmentMenu.Run(equipmentManager);
     }
     else if (choice == 8)
     {
@@ -111,7 +119,14 @@ while (choice != 11)
     }
     else if (choice == 11)
     {
-        DataStorage.SaveAll(manager, membershipManager, paymentManager);
+        DataStorage.SaveAll(
+            manager,
+            membershipManager,
+            paymentManager,
+            equipmentManager
+        );
+
+        Console.WriteLine("All data saved successfully!");
         Console.WriteLine("Thank you for using Gym Management System!");
     }
     else
