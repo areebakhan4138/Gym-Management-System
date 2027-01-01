@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
@@ -21,10 +22,14 @@ namespace GymManagement
         private static readonly string PaymentFile =
             Path.Combine(FolderPath, "Payments.json");
 
+        private static readonly string EquipmentFile =
+            Path.Combine(FolderPath, "Equipments.json");
+
         public static void LoadAll(
             MemberManager memberManager,
             MembershipManager membershipManager,
-            PaymentManager paymentManager)
+            PaymentManager paymentManager,
+            EquipmentManager equipmentManager)
         {
             Directory.CreateDirectory(FolderPath);
 
@@ -54,12 +59,22 @@ namespace GymManagement
                 if (payments != null)
                     paymentManager.LoadPayments(payments);
             }
+
+            if (File.Exists(EquipmentFile))
+            {
+                var equipment = JsonSerializer.Deserialize<List<Equipment>>(
+                    File.ReadAllText(EquipmentFile));
+
+                if (equipment != null)
+                    equipmentManager.LoadEquipment(equipment);
+            }
         }
 
         public static void SaveAll(
             MemberManager memberManager,
             MembershipManager membershipManager,
-            PaymentManager paymentManager)
+            PaymentManager paymentManager,
+            EquipmentManager equipmentManager)
         {
             Directory.CreateDirectory(FolderPath);
 
@@ -74,6 +89,10 @@ namespace GymManagement
             File.WriteAllText(
                 PaymentFile,
                 JsonSerializer.Serialize(paymentManager.GetAllPayments()));
+
+            File.WriteAllText(
+                EquipmentFile,
+                JsonSerializer.Serialize(equipmentManager.GetAllEquipment()));
         }
     }
 }

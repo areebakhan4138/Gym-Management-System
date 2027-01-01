@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Furious Fitness | Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">Furious Fitness</div>
+            <small>MANAGEMENT SYSTEM</small>
+        </div>
+
+        <div class="label">MAIN MENU</div>
+
+        <nav>
+
+            <button class="nav active" id="dashboardBtn">
+                ▦ Dashboard
+            </button>
+
+            <button class="nav" id="membersBtn">
+                ♙ Members
+            </button>
+
+            <button class="nav" id="addBtn">
+                ＋ Add Member
+            </button>
+
+            <button class="nav" id="trainersBtn">
+                ♙ Trainers
+            </button>
+
+            <button class="nav" id="staffBtn">
+                ♙ Gym Staff
+            </button>
+
+            <button class="nav" id="assignmentBtn">
+                ▤ Trainer Assignment
+            </button>
+
+            <button class="nav" id="attendanceBtn">
+                ✓ Attendance
+            </button>
+
+            <button class="nav" id="reportsBtn">
+                ▥ Daily Reports
+            </button>
+
+            <button class="nav" id="membershipBtn">
+                ▣ Memberships
+            </button>
+
+            <button class="nav" id="packagesBtn">
+                ▤ Packages
+            </button>
+
+            <button class="nav" id="paymentsBtn">
+                $ Payments & Fees
+            </button>
+
+        </nav>
+
+        <div class="admin">
+            <span>A</span>
+
+            <div>
+                Gym Admin
+                <small>Administrator</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <main>
+
+        <header>
+            <div>
+                <strong>Welcome Back, Admin!</strong>
+                <p>Manage your gym with ease.</p>
+            </div>
+
+            <button class="circle" id="themeBtn">
+                ☾
+            </button>
+        </header>
+
+        <section class="hero">
+
+            <div class="hero-copy">
+                <div class="hero-logo">
+                    Furious Fitness
+                </div>
+
+                <p>STRONGER · FITTER · HAPPIER</p>
+
+                <em>Your Fitness, Our Priority</em>
+            </div>
+
+        </section>
+
+        <!-- Dashboard Stats -->
+
+        <section class="stats">
+
+            <article>
+                <i>♙</i>
+
+                <div>
+                    Total Members
+                    <h2 id="totalMembers">0</h2>
+                </div>
+            </article>
+
+            <article>
+                <i>＋</i>
+
+                <div>
+                    New Members
+                    <h2 id="newMembers">0</h2>
+                </div>
+            </article>
+
+            <article>
+                <i>▤</i>
+
+                <div>
+                    Member Records
+                    <h2 id="totalRecords">0</h2>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Member Growth Graph -->
+
+        <section class="panel growth-panel">
+
+            <h2>Member Growth</h2>
+
+            <p>New members by month · Last 6 months</p>
+
+            <div id="growthChart" class="growth-chart">
+            </div>
+
+        </section>
+
+        <!-- Member Directory -->
+
+        <section class="panel" id="memberPanel">
+
+            <div class="panel-head">
+
+                <div>
+                    <h2>Member Directory</h2>
+                    <p>View and manage member records.</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search name or ID..."
+                >
+
+                <button class="primary" id="openFormBtn">
+                    ＋ Add Member
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="memberTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="emptyMessage">
+                No members found. Add your first member.
+            </p>
+
+        </section>
+
+        <!-- Trainer Management -->
+
+        <section class="panel hidden" id="trainerPanel">
+
+            <div class="panel-head">
+
+                <div>
+                    <h2>Trainer Management</h2>
+                    <p>View and manage trainers.</p>
+                </div>
+
+                <button class="primary" id="openTrainerFormBtn">
+                    ＋ Add Trainer
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Trainer ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Salary</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="trainerTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Gym Staff -->
+
+        <section class="panel hidden" id="staffPanel">
+
+            <div class="panel-head">
+
+                <div>
+                    <h2>Gym Staff</h2>
+                    <p>View and manage gym staff.</p>
+                </div>
+
+                <button class="primary" id="openStaffFormBtn">
+                    ＋ Add Staff
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Staff ID</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Salary</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="staffTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Trainer Assignment -->
+
+        <section class="panel hidden" id="assignmentPanel">
+
+            <div class="panel-head">
+
+                <div>
+                    <h2>Trainer Assignment</h2>
+                    <p>Assign trainers to gym members.</p>
+                </div>
+
+                <button class="primary" id="assignTrainerBtn">
+                    ＋ Assign Trainer
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Member Name</th>
+                            <th>Trainer ID</th>
+                            <th>Trainer Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="assignmentTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Attendance -->
+
+        <section class="panel hidden" id="attendancePanel">
+
+            <div class="panel-head">
+
+                <div>
+                    <h2>Attendance Management</h2>
+                    <p>Manage daily member attendance.</p>
+                </div>
+
+                <button class="primary" id="checkInBtn">
+                    Check In
+                </button>
+
+                <button class="primary" id="checkOutBtn">
+                    Check Out
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Daily Reports -->
+
+        <section class="panel hidden" id="reportsPanel">
+
+            <div class="panel-head">
+
+                <div>
+                    <h2>Daily Reports</h2>
+                    <p>View daily attendance reports.</p>
+                </div>
+
+                <input type="date" id="reportDate">
+
+                <button class="primary" id="generateReportBtn">
+                    Generate Report
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Membership Management -->
+
+        <section class="panel hidden" id="membershipPanel">
+
+            <div class="panel-head">
+
+                <div>
+                    <h2>Membership Management</h2>
+                    <p>Manage memberships and expiry dates.</p>
+                </div>
+
+                <button class="primary" id="addMembershipBtn">
+                    ＋ Add Membership
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Package</th>
+                            <th>Start Date</th>
+                            <th>Expiry Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="membershipTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Packages -->
+
+        <section class="panel hidden" id="packagesPanel">
+
+            <div class="panel-head">
+
+                <div>
+                    <h2>Gym Packages</h2>
+                    <p>Manage available packages and fees.</p>
+                </div>
+
+                <button class="primary" id="addPackageBtn">
+                    ＋ Add Package
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Package ID</th>
+                            <th>Package Name</th>
+                            <th>Duration</th>
+                            <th>Fee</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="packageTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Payments -->
+
+        <section class="panel hidden" id="paymentsPanel">
+
+            <div class="panel-head">
+
+                <div>
+                    <h2>Payments & Fees</h2>
+                    <p>Manage member payment records.</p>
+                </div>
+
+                <button class="primary" id="addPaymentBtn">
+                    ＋ Add Payment
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Member ID</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="paymentTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Member Modal -->
+
+    <div class="overlay hidden" id="memberModal">
+
+        <section class="modal">
+
+            <div class="panel-head">
+
+                <h2 id="modalTitle">Add Member</h2>
+
+                <button class="circle" id="closeModalBtn">
+                    ×
+                </button>
+
+            </div>
+
+            <form id="memberForm">
+
+                <label>
+                    Full Name
+                    <input id="memberName" required>
+                </label>
+
+                <label>
+                    Age
+                    <input
+                        id="memberAge"
+                        type="number"
+                        min="1"
+                        max="120"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Phone
+                    <input id="memberPhone" type="tel" required>
+                </label>
+
+                <label>
+                    Email
+                    <input id="memberEmail" type="email" required>
+                </label>
+
+                <button class="primary" type="submit">
+                    Save Member
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
