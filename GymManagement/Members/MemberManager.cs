@@ -1,3 +1,5 @@
+using System;
+
 namespace GymManagement
 {
     public class MemberManager
@@ -6,44 +8,98 @@ namespace GymManagement
         private int count = 0;
         private int nextID = 1;
 
+        // Check duplicate phone
+        public bool IsDuplicatePhone(string phone)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (members[i].Phone == phone)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // Add Member
         public void AddMember(Member newMember)
         {
-            if (count < members.Length)
+            if (count >= members.Length)
             {
-                newMember.MemberID = "M" + nextID.ToString("D3");
-                nextID++;
+                Console.WriteLine("Gym members limit reached!");
+                return;
+            }
 
-                members[count] = newMember;
-                count++;
+            if (string.IsNullOrWhiteSpace(newMember.Name))
+            {
+                Console.WriteLine("Name cannot be empty!");
+                return;
+            }
 
-                Console.WriteLine("Member added successfully!");
-                Console.WriteLine("Member ID: " + newMember.MemberID);
+            if (newMember.Age <= 0)
+            {
+                Console.WriteLine("Invalid age!");
+                return;
+            }
+
+            if (IsDuplicatePhone(newMember.Phone))
+            {
+                Console.WriteLine("Phone already registered!");
+                return;
+            }
+
+            newMember.MemberID = "M" + nextID.ToString("D3");
+            newMember.IsActive = true;
+            newMember.JoiningDate = DateTime.Now;
+
+            nextID++;
+
+            members[count] = newMember;
+            count++;
+
+            Console.WriteLine("Member added successfully!");
+            Console.WriteLine("Member ID: " + newMember.MemberID);
+        }
+
+        // Display Single Member
+        private void DisplayMemberDetails(Member member)
+        {
+            Console.WriteLine("\nMember ID: " + member.MemberID);
+            Console.WriteLine("Name: " + member.Name);
+            Console.WriteLine("Age: " + member.Age);
+            Console.WriteLine("Phone: " + member.Phone);
+            Console.WriteLine("Email: " + member.Email);
+
+            Console.WriteLine("Joining Date: " +
+                member.JoiningDate.ToShortDateString());
+
+            if (member.IsActive)
+            {
+                Console.WriteLine("Status: Active");
             }
             else
             {
-                Console.WriteLine("Gym members limit reached!");
+                Console.WriteLine("Status: Inactive");
             }
         }
 
+        // Display All Members
         public void DisplayMembers()
         {
             if (count == 0)
             {
                 Console.WriteLine("No members found.");
+                return;
             }
-            else
+
+            for (int i = 0; i < count; i++)
             {
-                for (int i = 0; i < count; i++)
-                {
-                    Console.WriteLine("\nMember ID: " + members[i].MemberID);
-                    Console.WriteLine("Name: " + members[i].Name);
-                    Console.WriteLine("Age: " + members[i].Age);
-                    Console.WriteLine("Phone: " + members[i].Phone);
-                    Console.WriteLine("Email: " + members[i].Email);
-                }
+                DisplayMemberDetails(members[i]);
             }
         }
 
+        // Search Member by ID
         public void SearchMember(string memberID)
         {
             for (int i = 0; i < count; i++)
@@ -51,11 +107,7 @@ namespace GymManagement
                 if (members[i].MemberID == memberID)
                 {
                     Console.WriteLine("\nMember Found!");
-                    Console.WriteLine("Member ID: " + members[i].MemberID);
-                    Console.WriteLine("Name: " + members[i].Name);
-                    Console.WriteLine("Age: " + members[i].Age);
-                    Console.WriteLine("Phone: " + members[i].Phone);
-                    Console.WriteLine("Email: " + members[i].Email);
+                    DisplayMemberDetails(members[i]);
                     return;
                 }
             }
@@ -63,6 +115,43 @@ namespace GymManagement
             Console.WriteLine("Member not found.");
         }
 
+        // Search Member by Name
+        public void SearchByName(string name)
+        {
+            bool found = false;
+
+            for (int i = 0; i < count; i++)
+            {
+                if (members[i].Name.ToLower()
+                    .Contains(name.ToLower()))
+                {
+                    DisplayMemberDetails(members[i]);
+                    found = true;
+                }
+            }
+
+            if (!found)
+            {
+                Console.WriteLine("No matching member found.");
+            }
+        }
+
+        // Search Member by Phone
+        public void SearchByPhone(string phone)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (members[i].Phone == phone)
+                {
+                    DisplayMemberDetails(members[i]);
+                    return;
+                }
+            }
+
+            Console.WriteLine("Phone number not found.");
+        }
+
+        // Update Member
         public void UpdateMember(string memberID)
         {
             for (int i = 0; i < count; i++)
@@ -72,8 +161,16 @@ namespace GymManagement
                     Console.Write("Enter New Name: ");
                     string name = Console.ReadLine() ?? "";
 
+                    if (string.IsNullOrWhiteSpace(name))
+                    {
+                        Console.WriteLine("Invalid name!");
+                        return;
+                    }
+
                     Console.Write("Enter New Age: ");
-                    if (!int.TryParse(Console.ReadLine(), out int age) || age <= 0)
+
+                    if (!int.TryParse(Console.ReadLine(),
+                        out int age) || age <= 0)
                     {
                         Console.WriteLine("Invalid age!");
                         return;
@@ -81,6 +178,15 @@ namespace GymManagement
 
                     Console.Write("Enter New Phone: ");
                     string phone = Console.ReadLine() ?? "";
+
+                    for (int j = 0; j < count; j++)
+                    {
+                        if (j != i && members[j].Phone == phone)
+                        {
+                            Console.WriteLine("Duplicate phone!");
+                            return;
+                        }
+                    }
 
                     Console.Write("Enter New Email: ");
                     string email = Console.ReadLine() ?? "";
@@ -98,6 +204,7 @@ namespace GymManagement
             Console.WriteLine("Member not found.");
         }
 
+        // Delete Member
         public void DeleteMember(string memberID)
         {
             for (int i = 0; i < count; i++)
@@ -118,6 +225,97 @@ namespace GymManagement
             }
 
             Console.WriteLine("Member not found.");
+        }
+
+        // Change Member Status
+        public void ChangeMemberStatus(string memberID)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (members[i].MemberID == memberID)
+                {
+                    members[i].IsActive = !members[i].IsActive;
+
+                    if (members[i].IsActive)
+                    {
+                        Console.WriteLine("Member is now Active.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Member is now Inactive.");
+                    }
+
+                    return;
+                }
+            }
+
+            Console.WriteLine("Member not found.");
+        }
+
+        // Display Active Members
+        public void DisplayActiveMembers()
+        {
+            bool found = false;
+
+            for (int i = 0; i < count; i++)
+            {
+                if (members[i].IsActive)
+                {
+                    DisplayMemberDetails(members[i]);
+                    found = true;
+                }
+            }
+
+            if (!found)
+            {
+                Console.WriteLine("No active members found.");
+            }
+        }
+
+        // Display Inactive Members
+        public void DisplayInactiveMembers()
+        {
+            bool found = false;
+
+            for (int i = 0; i < count; i++)
+            {
+                if (!members[i].IsActive)
+                {
+                    DisplayMemberDetails(members[i]);
+                    found = true;
+                }
+            }
+
+            if (!found)
+            {
+                Console.WriteLine("No inactive members found.");
+            }
+        }
+
+        // Member Statistics
+        public void MemberStatistics()
+        {
+            int active = 0;
+            int inactive = 0;
+
+            for (int i = 0; i < count; i++)
+            {
+                if (members[i].IsActive)
+                {
+                    active++;
+                }
+                else
+                {
+                    inactive++;
+                }
+            }
+
+            Console.WriteLine("\n--- Member Statistics ---");
+            Console.WriteLine("Total Members: " + count);
+            Console.WriteLine("Active Members: " + active);
+            Console.WriteLine("Inactive Members: " + inactive);
+            Console.WriteLine("Available Spaces: " +
+                (members.Length - count));
         }
     }
 }
