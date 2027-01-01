@@ -9,9 +9,8 @@ namespace GymManagement
         private static AttendanceManager attendanceManager = new AttendanceManager();
         private static TrainerAssignmentManager assignmentManager = new TrainerAssignmentManager();
 
-        public static void Run()
+        public static void Run(MemberManager memberManager)
         {
-
             int choice = -1;
 
             while (choice != 0)
@@ -23,30 +22,33 @@ namespace GymManagement
                 Console.WriteLine("4. Search Trainer by Name");
                 Console.WriteLine("5. Update Trainer");
                 Console.WriteLine("6. Delete Trainer");
-                Console.WriteLine("7. Assign Client");
-                Console.WriteLine("8. Remove Client");
-                Console.WriteLine("9. Trainer Report");
-                Console.WriteLine("10. Mark Check In");
-                Console.WriteLine("11. Mark Check Out");
-                Console.WriteLine("12. View Member Attendance");
-                Console.WriteLine("13. View Member Attendance by Date");
-                Console.WriteLine("14. View Attendance by Date");
-                Console.WriteLine("15. Calculate Attendance Percentage");
-                Console.WriteLine("16. View Absent Members");
-                Console.WriteLine("17. View All Attendance");
-                Console.WriteLine("18. Assign Trainer to Member");
-                Console.WriteLine("19. Remove Trainer Assignment");
-                Console.WriteLine("20. View All Assignments");
-                Console.WriteLine("21. View Members by Trainer");
-                Console.WriteLine("22. View Trainer by Member");
-                Console.WriteLine("23. Delete Attendance");
-                Console.WriteLine("24. View Present Members");
-                Console.WriteLine("25. View Late Members");
-                Console.WriteLine("26. Daily Attendance Summary");
+                Console.WriteLine("7. Trainer Report");
+                Console.WriteLine("8. Mark Check In");
+                Console.WriteLine("9. Mark Check Out");
+                Console.WriteLine("10. View Member Attendance");
+                Console.WriteLine("11. View Member Attendance by Date");
+                Console.WriteLine("12. View Attendance by Date");
+                Console.WriteLine("13. Calculate Attendance Percentage");
+                Console.WriteLine("14. View Absent Members");
+                Console.WriteLine("15. View All Attendance");
+                Console.WriteLine("16. Assign Trainer to Member");
+                Console.WriteLine("17. Remove Trainer Assignment");
+                Console.WriteLine("18. View All Assignments");
+                Console.WriteLine("19. View Members by Trainer");
+                Console.WriteLine("20. View Trainer by Member");
+                Console.WriteLine("21. Delete Attendance");
+                Console.WriteLine("22. View Present Members");
+                Console.WriteLine("23. View Late Members");
+                Console.WriteLine("24. Daily Attendance Summary");
                 Console.WriteLine("0. Exit");
 
                 Console.Write("Enter your choice: ");
-                choice = Convert.ToInt32(Console.ReadLine());
+                if (int.TryParse(Console.ReadLine(), out choice) == false)
+                {
+                    Console.WriteLine("Please enter a number!");
+                    choice = -1;
+                    continue;
+                }
 
                 switch (choice)
                 {
@@ -89,73 +91,67 @@ namespace GymManagement
                         trainerManager.DeleteTrainer();
                         break;
                     case 7:
-                        trainerManager.AssignClient();
-                        break;
-                    case 8:
-                        trainerManager.RemoveClient();
-                        break;
-                    case 9:
                         trainerManager.ShowReport();
                         break;
-                    case 10:
-                        attendanceManager.MarkCheckIn();
+                    case 8:
+                        attendanceManager.MarkCheckIn(memberManager);
                         break;
-                    case 11:
+                    case 9:
                         attendanceManager.MarkCheckOut();
                         break;
-                    case 12:
+                    case 10:
                         Console.Write("Enter Member ID: ");
                         string memberId = Console.ReadLine() ?? "";
                         attendanceManager.ViewByMember(memberId);
                         break;
-                    case 13:
+                    case 11:
                         Console.Write("Enter Member ID: ");
                         string searchId = Console.ReadLine() ?? "";
                         Console.Write("Enter Date: ");
                         string searchDate = Console.ReadLine() ?? "";
                         attendanceManager.ViewByMember(searchId, searchDate);
                         break;
-                    case 14:
+                    case 12:
                         Console.Write("Enter Date: ");
                         string date = Console.ReadLine() ?? "";
                         attendanceManager.ViewByDate(date);
                         break;
-                    case 15:
+                    case 13:
                         Console.Write("Enter Member ID: ");
                         string percentageId = Console.ReadLine() ?? "";
                         attendanceManager.CalculateAttendancePercentage(percentageId);
                         break;
-                    case 16:
+                    case 14:
                         attendanceManager.ViewAbsentList();
                         break;
-                    case 17:
+                    case 15:
                         attendanceManager.ViewAllAttendance();
                         break;
-                        case 18:
-                        assignmentManager.AddAssignment(trainerManager);
+                    case 16:
+                        assignmentManager.AddAssignment(trainerManager, memberManager);
                         break;
-                    case 19:
-                        assignmentManager.RemoveAssignment();
+                    case 17:
+                        assignmentManager.RemoveAssignment(trainerManager);
                         break;
-                    case 20:
+                    case 18:
                         assignmentManager.ViewAllAssignments();
                         break;
-                    case 21:
+                    case 19:
                         assignmentManager.ViewByTrainer();
                         break;
-                    case 22:
+                    case 20:
                         assignmentManager.ViewByMember();
                         break;
-                        case 23:
+                    case 21:
                         attendanceManager.DeleteAttendance();
                         break;
-                    case 24:
+                    case 22:
                         attendanceManager.ViewPresentList();
                         break;
-                    case 25:
+                    case 23:
                         attendanceManager.ViewLateList();
                         break;
-                    case 26:
+                    case 24:
                         attendanceManager.ShowDailySummary();
                         break;
                     case 0:
